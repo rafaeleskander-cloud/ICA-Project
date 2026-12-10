@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talabat | Good Food. Great Mood.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="#" onclick="showPage('home')">talabat<span>®</span><small>GOOD FOOD. GREAT MOOD.</small></a>
+    <nav id="mainNav">
+      <button class="nav-link active" data-page="home">⌂ <span>Home</span></button>
+      <button class="nav-link" data-page="search">⌕ <span>Search</span></button>
+      <button class="nav-link" data-page="orders">▤ <span>Orders</span></button>
+      <button class="nav-link" data-page="favorites">♡ <span>Favorites</span></button>
+      <button class="nav-link" data-page="profile">♙ <span>Profile</span></button>
+      <button class="nav-link" data-page="track">⌖ <span>Track order</span></button>
+      <button class="nav-link" data-page="support">☏ <span>Help & support</span></button>
+    </nav>
+    <div class="side-promo"><b>Study hard.<br>Eat happy.</b><p>A little extra for your campus cravings.</p><small>Explore student perks ›</small></div>
+    <div class="user-mini">🟠 <span>Omar<br><small>Your personal account</small></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>📍 <span>Deliver to <b>University</b><br><small>AUC · New Cairo campus</small></span></div>
+      <div class="top-actions"><span class="green-dot">●</span> A good day for good food <button onclick="showPage('notifications')">♧</button><button class="bag-button" onclick="showPage('cart')">▣ My bag <b id="bagCount">0</b></button></div>
+    </header>
+
+    <section id="home" class="page active">
+      <p class="eyebrow">YOUR NEXT GREAT BITE STARTS HERE</p>
+      <h1>What are you craving, Omar?</h1>
+      <p class="muted">Your favorite flavors, delivered to your door.</p>
+      <div class="searchbar"><span>⌕</span><input id="homeSearch" placeholder="Search for restaurants, cuisines, and your next favorite meal"><button onclick="searchFromHome()">Find your flavor</button><button onclick="showPage('search')">⚙</button></div>
+      <div class="hero-grid">
+        <div class="hero"><div><small>✦ BIG FLAVORS. LITTLE PRICES.</small><h2>Your cravings.<br>Our treat.</h2><p>Get 20% off your next order.</p><button onclick="showPage('promo')">Order something good →</button><small>Use code HELLO20 · T&Cs apply</small></div><div class="hero-food">🍔 🍟</div></div>
+        <div class="delivery-card"><div class="bike">🚴</div><h2>Good food.<br>Zero delivery fee.</h2><p>A little less on delivery.<br>A little more to enjoy.</p><a href="#" onclick="showPage('search')">Find free delivery ›</a></div>
+      </div>
+      <h2 class="section-title">A little of what you love</h2>
+      <div class="cuisines" id="cuisineButtons">
+        <button class="cuisine selected" data-cuisine="All">🍽️<span>All cuisines</span></button>
+        <button class="cuisine" data-cuisine="Burgers">🍔<span>Burgers</span></button>
+        <button class="cuisine" data-cuisine="Pizza">🍕<span>Pizza</span></button>
+        <button class="cuisine" data-cuisine="Healthy">🥗<span>Healthy</span></button>
+        <button class="cuisine" data-cuisine="Sushi">🍣<span>Sushi</span></button>
+        <button class="cuisine" data-cuisine="Chicken">🍗<span>Chicken</span></button>
+        <button class="cuisine" data-cuisine="Desserts">🍰<span>Desserts</span></button>
+        <button class="cuisine" data-cuisine="Coffee">☕<span>Coffee</span></button>
+      </div>
+      <div class="section-heading"><div><h2 class="section-title">Picked for your cravings</h2><p class="muted">Local favorites we think you'll fall in love with.</p></div><button class="text-button" onclick="showPage('search')">See all ›</button></div>
+      <div id="restaurantGrid" class="restaurant-grid"></div>
+      <p class="api-note" id="apiStatus">Menu suggestions are loading from a public food API…</p>
+    </section>
+
+    <section id="search" class="page">
+      <h1>Find your next favorite</h1><p class="muted">Search restaurants and filter by cuisine and delivery fee.</p>
+      <div class="searchbar"><span>⌕</span><input id="restaurantSearch" placeholder="Restaurant name"><select id="cuisineFilter"><option value="All">All cuisines</option><option>Burgers</option><option>Pizza</option><option>Healthy</option><option>Sushi</option><option>Chicken</option><option>Desserts</option><option>Coffee</option></select><input id="maxFee" type="number" min="0" placeholder="Max fee (EGP)"><button id="filterBtn">Filter</button></div>
+      <p id="filterError" class="error"></p><div id="searchGrid" class="restaurant-grid"></div><p id="noResults" class="muted"></p>
+    </section>
+
+    <section id="menu" class="page"><button class="back" onclick="showPage('search')">← Back to restaurants</button><h1 id="menuTitle">Restaurant menu</h1><p class="muted">Choose a meal and customize it.</p><div id="menuItems" class="menu-grid"></div></section>
+
+    <section id="cart" class="page"><h1>Your bag</h1><p class="muted">Review your order before checkout.</p><div class="two-col"><div id="cartItems" class="panel"></div><div class="panel"><h2>Order summary</h2><p>Subtotal <b class="right" id="subtotal">0 EGP</b></p><div class="promo-row"><input id="promoCode" placeholder="Promo code"><button id="applyPromo">Apply</button></div><p id="promoMessage" class="muted"></p><p>Discount <b class="right" id="discount">0 EGP</b></p><hr><h2>Total <b class="right" id="total">0 EGP</b></h2><button class="primary full" onclick="showPage('checkout')">Continue to checkout</button></div></div></section>
+
+    <section id="promo" class="page"><h1>Promotions</h1><div class="panel"><h2>Get 20% off your order</h2><p>Use <b>HELLO20</b> for 20% off your subtotal. Demo code: STUDENT10 for 10% off.</p><button class="primary" onclick="showPage('cart')">Use a promo code</button></div></section>
+
+    <section id="checkout" class="page"><h1>Checkout</h1><div class="two-col"><div class="panel"><h2>Delivery details</h2><label>Choose address</label><select id="checkoutAddress"></select><label>Delivery option</label><select id="deliveryType"><option value="now">Deliver as soon as possible</option><option value="schedule">Schedule delivery</option></select><div id="scheduleFields" class="hidden"><label>Date</label><input type="date" id="scheduleDate"><label>Time</label><input type="time" id="scheduleTime"></div><h2>Payment</h2><select id="paymentType"><option>Debit card</option><option>Credit card</option></select><label>Card number (demo)</label><input id="cardNumber" maxlength="19" placeholder="1234 5678 9012 3456"><label>Cardholder name</label><input id="cardName" placeholder="Name on card"><button class="primary full" id="payButton">Confirm payment</button><p id="paymentMessage"></p></div><div class="panel"><h2>Order total</h2><h2 id="checkoutTotal">0 EGP</h2><p class="muted">Demo checkout only. No real payment is collected.</p></div></div></section>
+
+    <section id="orders" class="page"><h1>Your orders</h1><p class="muted">Your previous orders and quick reorder.</p><div id="orderHistory" class="panel"></div></section>
+    <section id="track" class="page"><h1>Track your order</h1><div class="panel"><h2>Order #TB1024</h2><p class="muted">Estimated delivery: <b id="eta">25–35 minutes</b></p><div class="steps" id="trackingSteps"><span>✓ Confirmed</span><span>◷ Preparing</span><span>○ Picked up</span><span>○ Delivered</span></div><p id="trackMessage">Your restaurant is preparing your order.</p><div class="map-box">📍 Restaurant　 ───────── 🚴　　📍 Your location<br><small>Demo driver location – map integration can be added with a maps API.</small></div><button class="primary" onclick="advanceTracking()">Update demo status</button></div></section>
+
+    <section id="favorites" class="page"><h1>Your favorites</h1><div id="favoriteGrid" class="restaurant-grid"></div></section>
+
+    <section id="profile" class="page"><h1>Your profile</h1><div class="two-col"><div class="panel"><h2>Saved delivery addresses</h2><div id="addressList"></div><input id="newAddress" placeholder="Add an address"><button class="primary" id="addAddress">Add address</button></div><div class="panel"><h2>Account preferences</h2><label><input type="checkbox" id="promoNotifications" checked> Receive special offers notifications</label><p class="muted">You can turn promotional notifications on or off.</p></div></div></section>
+
+    <section id="notifications" class="page"><h1>Notifications</h1><div class="panel" id="notificationList"><p>🎉 HELLO20: Get 20% off your next order.</p><p>🔔 Your order status updates will appear here.</p></div></section>
+
+    <section id="customize" class="page"><h1>Customize your meal</h1><div class="panel"><h2 id="customMealName">Classic Burger</h2><p>Choose toppings and extras.</p><label><input type="checkbox" class="extra" value="Cheese" data-price="10"> Extra cheese (+10 EGP)</label><label><input type="checkbox" class="extra" value="Mushrooms" data-price="15"> Mushrooms (+15 EGP)</label><label><input type="checkbox" class="extra" value="Jalapeños" data-price="8"> Jalapeños (+8 EGP)</label><label><input type="checkbox" id="removeOnion"> Remove onions</label><p>Updated price: <b id="customPrice">120 EGP</b></p><button class="primary" id="saveCustomization">Add customized meal</button></div></section>
+
+    <section id="complaints" class="page"><h1>Customer complaints</h1><div class="panel"><p>Order #TB1024 · Late delivery · Preparing</p><p>Contact restaurant: <a href="tel:19000">19000</a> · Contact driver: <a href="tel:19999">19999</a></p><label>Complaint status</label><select id="complaintStatus"><option>Pending</option><option>In Progress</option><option>Resolved</option></select><button class="primary" onclick="updateComplaint()">Save status</button><p id="complaintMessage"></p></div></section>
+
+    <section id="refunds" class="page"><h1>Refund requests</h1><div class="panel"><p>Order #TB1024 · Total: 250 EGP</p><label>Refund reason</label><select id="refundReason"><option>Late delivery</option><option>Missing items</option><option>Wrong order</option><option>Food quality issue</option></select><label>Agent decision</label><select id="refundDecision"><option>Pending</option><option>Approved</option><option>Rejected</option></select><button class="primary" onclick="processRefund()">Submit decision</button><p id="refundMessage"></p><small>Demo only: no money is transferred.</small></div></section>
+
+    <section id="schedule" class="page"><h1>Schedule a delivery</h1><div class="panel"><label>Delivery date</label><input type="date" id="standaloneDate"><label>Delivery time</label><input type="time" id="standaloneTime"><button class="primary" onclick="saveSchedule()">Confirm schedule</button><p id="scheduleMessage"></p></div></section>
+
+    <section id="reviews" class="page"><h1>Rate and review</h1><div class="panel"><label>Restaurant</label><select id="reviewRestaurant"><option>Buffalo Burger</option><option>Pizza Hut</option><option>Mori Sushi</option></select><label>Rating</label><select id="rating"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select><label>Your review</label><textarea id="reviewText" placeholder="Share your experience"></textarea><button class="primary" onclick="submitReview()">Submit review</button><p id="reviewMessage"></p><div id="reviewList"></div></div></section>
+
+    <section id="support" class="page"><h1>Help & support</h1><div class="panel"><p>Need help with a late order or refund?</p><button class="primary" onclick="showPage('complaints')">Handle complaints</button> <button class="secondary" onclick="showPage('refunds')">Refund requests</button></div></section>
+    <footer>Talabat student project · Demo website for BINF 301 · <span id="currentYear"></span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
